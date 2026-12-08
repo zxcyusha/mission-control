@@ -21,7 +21,8 @@ int main(void) {
     expect_status("oxygen is too low", 18, 42, MISSION_NO_GO);
     expect_status("oxygen is impossible", 120, 42, MISSION_NO_GO);
     expect_status("reactor is too hot", 21, 61, MISSION_NO_GO);
-
+    expect_status("oxygen lower boundary", 19, 42, MISSION_GO);
+    expect_status("oxygen upper boundary", 25, 42, MISSION_GO);
     printf("Result: %d failure(s)\n", failures);
     return failures == 0 ? 0 : 1;
 }
